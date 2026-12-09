@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سباق السرعة | تحدّي الفيزياء</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+:root{
+ --navy:#18283f;--ink:#24364b;--muted:#718096;--paper:#fffdf6;--sky:#ccecf5;
+ --blue:#287eaa;--coral:#f0785f;--yellow:#ffd36b;--mint:#8dc9ae;--line:#dce5e8;
+ --shadow:0 12px 30px #29455a18
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',sans-serif;color:var(--ink);background:#f5f1e7;min-height:100vh}
+.page{max-width:1120px;margin:auto;padding:22px 16px 45px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.brand{display:flex;align-items:center;gap:11px}.brand-icon{width:48px;height:48px;border-radius:15px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:25px;box-shadow:4px 4px 0 var(--yellow)}
+h1{margin:0;font-size:23px;font-weight:900}.subtitle{font-size:12px;color:var(--muted)}
+.pill{background:#fff;border:1px solid var(--line);border-radius:30px;padding:7px 13px;font-size:12px;color:#53677a}
+.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#d9f1f3,#fdf0ce);border:2px solid #25384b;border-radius:19px;padding:20px 24px;margin-bottom:15px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hero:before,.hero:after{content:"";position:absolute;width:150px;height:150px;border:2px solid #ffffff88;border-radius:50%;top:-70px}
+.hero:before{left:12%}.hero:after{left:18%}
+.hero h2{font-size:25px;margin:0 0 4px;color:#1f3a50}.hero p{margin:0;color:#536b7c;font-size:13px}
+.hero-art{font-size:58px;z-index:1;filter:drop-shadow(2px 5px 0 #ffffffaa)}
+.grid{display:grid;grid-template-columns:1.55fr .85fr;gap:15px;align-items:start}
+.panel{background:var(--paper);border:2px solid #27394b;border-radius:17px;box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+.panel-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
+.panel-title h3{font-size:16px;margin:0;color:#263c51}
+.track-wrap{background:#d7edf1;border:2px solid #293d50;border-radius:14px;padding:12px;overflow:hidden}
+.track-head{display:flex;justify-content:space-between;font-size:11px;color:#536a7c;margin-bottom:7px}
+.track{height:190px;position:relative;border-radius:11px;overflow:hidden;background:repeating-linear-gradient(0deg,#555e66 0 36px,#4d565f 36px 72px)}
+.track:before,.track:after{content:"";position:absolute;top:0;bottom:0;width:5px;background:#fff4d2}
+.track:before{right:9px}.track:after{left:9px}
+.lane-line{position:absolute;top:0;bottom:0;right:50%;border-right:4px dashed #f6f0d6aa}
+.finish{position:absolute;left:28px;top:0;bottom:0;width:15px;background:repeating-conic-gradient(#fff 0 25%,#26394d 0 50%) 0/15px 15px;opacity:.9}
+.car{position:absolute;top:76px;right:12%;font-size:42px;transition:right .75s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(2px 4px 1px #18283f77);z-index:2}
+.car.boost{animation:bounce .4s ease}
+@keyframes bounce{50%{transform:translateY(-10px) rotate(-4deg)}}
+.track-caption{display:flex;justify-content:space-between;font-size:11px;color:#536a7c;margin-top:7px}
+.progress{height:9px;background:#e7edf0;border-radius:20px;overflow:hidden;margin-top:12px}
+.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--yellow));transition:width .35s}
+.question{font-size:17px;font-weight:800;line-height:1.8;margin:8px 0 13px}
+.q-meta{display:flex;gap:7px;flex-wrap:wrap}.tag{font-size:11px;background:#e8f3f4;color:#32657b;border-radius:7px;padding:4px 9px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.answer{background:#fff;border:2px solid #dce5e8;color:#2b4054;padding:11px 10px;border-radius:11px;text-align:right;font:700 13px 'Cairo';cursor:pointer;transition:.15s}
+.answer:hover{border-color:#78aabd;background:#f2fafb}.answer:disabled{cursor:default;opacity:1}
+.answer.correct{background:#e5f5eb;border-color:#65ad82;color:#256544}.answer.wrong{background:#fff0eb;border-color:#e58a70;color:#a74c38}
+.feedback{min-height:44px;margin-top:11px;padding:9px 12px;border-radius:10px;background:#f0f4f5;color:#566b79;font-size:12px;line-height:1.7}
+.feedback.good{background:#e6f5eb;color:#276648}.feedback.bad{background:#fff0eb;color:#a64e3a}
+.controls{display:flex;gap:8px;margin-top:12px}
+button{font-family:'Cairo';font-weight:800;border:0;border-radius:10px;padding:10px 14px;cursor:pointer}
+.primary{background:var(--coral);color:white;box-shadow:0 4px 0 #c65d49}.primary:disabled{opacity:.4;cursor:not-allowed}
+.secondary{background:#e9eff1;color:#3d5b6e}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px}
+.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{font-size:21px;color:#263d51}
+.formula{background:#fff5d9;border:1px dashed #e3b64e;border-radius:12px;padding:12px;font-size:13px;line-height:1.9}
+.formula strong{color:#9a6720}.formula .eq{font-size:18px;direction:ltr;text-align:center;font-weight:900;color:#263d51}
+.tip{font-size:11px;color:#748394;line-height:1.8;margin:10px 2px 0}
+.overlay{position:fixed;inset:0;background:#17283dcc;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.modal{max-width:430px;width:100%;background:#fffdf6;border:3px solid #26394c;border-radius:20px;padding:25px;text-align:center;box-shadow:0 18px 60px #0003}
+.modal .trophy{font-size:54px}.modal h2{margin:5px 0;color:#243a50}.modal p{color:#637487;font-size:13px;line-height:1.8}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.hero h2{font-size:21px}.track{height:170px}}
+@media(max-width:440px){.page{padding:14px 10px}.answers{grid-template-columns:1fr}.hero{padding:16px}.hero-art{font-size:45px}.pill{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="page">
+ <header class="top">
+  <div class="brand"><div class="brand-icon">🏁</div><div><h1>سباق السرعة</h1><div class="subtitle">تحدّي الفيزياء الممتع</div></div></div>
+  <div class="pill">🚗 تعلّم • أجب • انطلق</div>
+ </header>
+ <section class="hero">
+  <div><h2>هل أنت مستعدّة للانطلاق؟</h2><p>حلّي أسئلة السرعة، واجمعي النقاط حتى تصلي إلى خط النهاية!</p></div>
+  <div class="hero-art">🏎️</div>
+ </section>
+ <div class="grid">
+  <main>
+   <section class="panel">
+    <div class="panel-title"><h3>🛣️ مضمار التحدّي</h3><span class="tag" id="stageLabel">المحطة 1 من 8</span></div>
+    <div class="track-wrap">
+     <div class="track-head"><span>🚦 خط البداية</span><span>🏁 خط النهاية</span></div>
+     <div class="track"><div class="lane-line"></div><div class="finish"></div><div class="car" id="car">🏎️</div></div>
+     <div class="track-caption"><span>انطلقي بثقة!</span><span id="distanceLabel">0% من السباق</span></div>
+    </div>
+    <div class="progress"><span id="progressBar"></span></div>
+   </section>
+   <section class="panel">
+    <div class="panel-title"><h3>🧠 سؤال المحطة</h3><div class="q-meta"><span class="tag" id="topicTag">مفهوم السرعة</span><span class="tag" id="pointsTag">10 نقاط</span></div></div>
+    <div class="question" id="question">ما المقصود بالسرعة؟</div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback" aria-live="polite">اختاري الإجابة الصحيحة لتحريك سيارتك إلى الأمام.</div>
+    <div class="controls"><button class="primary" id="nextBtn" disabled>السؤال التالي ←</button><button class="secondary" id="restartBtn">إعادة السباق ↻</button></div>
+   </section>
+  </main>
+  <aside>
+   <section class="panel">
+    <div class="panel-title"><h3>🏆 لوحة المتسابقة</h3></div>
+    <div class="stats">
+     <div class="stat"><small>النقاط</small><strong id="score">0</strong></div>
+     <div class="stat"><small>الإجابات الصحيحة</small><strong id="correctCount">0/8</strong></div>
+     <div class="stat"><small>المحاولات</small><strong id="attempts">0</strong></div>
+     <div class="stat"><small>التقدّم</small><strong id="percent">0%</strong></div>
+    </div>
+   </section>
+   <section class="panel">
+    <div class="panel-title"><h3>📐 تذكّري القانون</h3></div>
+    <div class="formula">
+     <strong>السرعة المتوسطة</strong>
+     <div class="eq">v = d ÷ t</div>
+     السرعة = المسافة ÷ الزمن
+     <hr style="border:0;border-top:1px solid #ead9ad">
+     <strong>وحدات شائعة</strong><br>متر/ثانية (m/s)<br>كيلومتر/ساعة (km/h)
+    </div>
+    <p class="tip">💡 مثال: قطعت سيارة 100 متر خلال 5 ثوانٍ؛ سرعتها المتوسطة = 100 ÷ 5 = 20 م/ث.</p>
+   </section>
+   <section class="panel">
+    <div class="panel-title"><h3>🎯 كيف تفوزين؟</h3></div>
+    <p class="tip">أجيبي عن الأسئلة الثمانية. كل إجابة صحيحة تمنحك 10 نقاط وتدفع السيارة للأمام. لا تقلقي من الخطأ؛ ستظهر لك الإجابة والتفسير.</p>
+   </section>
+  </aside>
+ </div>
+</div>
+<div class="overlay" id="overlay">
+ <div class="modal"><div class="trophy">🏆🚗</div><h2>وصلتِ إلى خط النهاية!</h2><p id="finalText"></p><button class="primary" id="playAgain">العبِي من جديد</button></div>
+</div>
+<script>
+const questions=[
+ {topic:"مفهوم السرعة",q:"ما المقصود بالسرعة؟",a:["مقدار المسافة المقطوعة خلال وحدة الزمن","مقدار القوة المؤثرة في الجسم","الزمن اللازم لقطع مسافة","تغيّر اتجاه الجسم فقط"],c:0,why:"السرعة تصف المسافة التي يقطعها الجسم في كل وحدة زمن."},
+ {topic:"القانون",q:"أي قانون نستخدم لحساب السرعة المتوسطة؟",a:["السرعة = الزمن ÷ المسافة","السرعة = المسافة ÷ الزمن","السرعة = المسافة × الزمن","السرعة = الكتلة ÷ الزمن"],c:1,why:"نقسم المسافة الكلية على الزمن الكلي: v = d ÷ t."},
+ {topic:"تطبيق حسابي",q:"قطعت دراجة 60 مترًا خلال 10 ثوانٍ. ما سرعتها المتوسطة؟",a:["6 م/ث","10 م/ث","50 م/ث","600 م/ث"],c:0,why:"60 ÷ 10 = 6 أمتار لكل ثانية."},
+ {topic:"وحدات القياس",q:"ما وحدة قياس السرعة في النظام الدولي؟",a:["المتر","الثانية","متر/ثانية","كيلوجرام"],c:2,why:"الوحدة الأساسية للسرعة في النظام الدولي هي متر لكل ثانية (m/s)."},
+ {topic:"تطبيق حسابي",q:"سيارة تسير بسرعة 20 م/ث لمدة 5 ثوانٍ. ما المسافة التي تقطعها؟",a:["4 أمتار","25 مترًا","100 متر","200 متر"],c:2,why:"المسافة = السرعة × الزمن = 20 × 5 = 100 متر."},
+ {topic:"تحويل الوحدات",q:"سرعة مقدارها 36 كم/ساعة تساوي تقريبًا:",a:["5 م/ث","10 م/ث","18 م/ث","36 م/ث"],c:1,why:"للتحويل من كم/ساعة إلى م/ث نقسم على 3.6؛ 36 ÷ 3.6 = 10 م/ث."},
+ {topic:"فهم الحركة",q:"إذا قطعت سيارتان المسافة نفسها، وكانت الأولى استغرقت زمنًا أقل، فإن:",a:["سرعتها أقل","سرعتهما متساوية دائمًا","سرعتها أكبر","لا يمكن المقارنة"],c:2,why:"عند ثبات المسافة، الزمن الأقل يعني سرعة متوسطة أكبر."},
+ {topic:"تحدّي أخير",q:"عدّاء يركض بسرعة 4 م/ث. كم يحتاج لقطع 40 مترًا؟",a:["5 ثوانٍ","10 ثوانٍ","16 ثانية","44 ثانية"],c:1,why:"الزمن = المسافة ÷ السرعة = 40 ÷ 4 = 10 ثوانٍ."}
+];
+let index=0,score=0,correct=0,attempts=0,answered=false;
+const $=id=>document.getElementById(id);
+function render(){
+ const q=questions[index];answered=false;
+ $("stageLabel").textContent=`المحطة ${index+1} من ${questions.length}`;
+ $("topicTag").textContent=q.topic;$("pointsTag").textContent="10 نقاط";
+ $("question").textContent=q.q;$("answers").innerHTML="";
+ q.a.forEach((a,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=["أ","ب","ج","د"][i]+" · "+a;b.addEventListener("click",()=>choose(i));$("answers").appendChild(b)});
+ $("feedback").className="feedback";$("feedback").textContent="اختاري الإجابة الصحيحة لتحريك سيارتك إلى الأمام.";
+ $("nextBtn").disabled=true;$("nextBtn").textContent=index===questions.length-1?"عرض النتيجة 🏁":"السؤال التالي ←";
+ updateStats();
+}
+function choose(choice){
+ if(answered)return;answered=true;attempts++;
+ const q=questions[index],buttons=[...$("answers").children],ok=choice===q.c;
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add("correct");else if(i===choice)b.classList.add("wrong")});
+ if(ok){score+=10;correct++;$("feedback").className="feedback good";$("feedback").textContent="إجابة صحيحة! ⭐ "+q.why;$("car").style.right=(12+(index+1)*8.8)+"%";$("car").classList.remove("boost");void $("car").offsetWidth;$("car").classList.add("boost")}
+ else{$("feedback").className="feedback bad";$("feedback").textContent="قريبة! الإجابة الصحيحة موضحة بالأخضر. "+q.why}
+ $("nextBtn").disabled=false;updateStats();
+}
+function updateStats(){
+ $("score").textContent=score;$("correctCount").textContent=correct+"/"+questions.length;$("attempts").textContent=attempts;
+ const pct=Math.round((index+(answered?1:0))/questions.length*100);
+ $("percent").textContent=pct+"%";$("progressBar").style.width=pct+"%";$("distanceLabel").textContent=pct+"% من السباق";
+}
+function next(){
+ if(!answered)return;
+ if(index===questions.length-1){$("finalText").textContent=`جمعتِ ${score} من 80 نقطة، وأجبتِ إجابة صحيحة عن ${correct} من ${questions.length} أسئلة. ${score>=70?"أداء بطولي! أنتِ نجمة السباق 🌟":score>=40?"أحسنتِ! واصلي التدريب لتصبحي أسرع 💪":"بداية جميلة! راجعي القانون وحاولي مرة أخرى."}`;$("overlay").style.display="flex";return}
+ index++;render();
+}
+function restart(){index=0;score=0;correct=0;attempts=0;$("car").style.right="12%";$("overlay").style.display="none";render()}
+$("nextBtn").addEventListener("click",next);$("restartBtn").addEventListener("click",restart);$("playAgain").addEventListener("click",restart);
+render();
+</script>
+</body>
+</html>
